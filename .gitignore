@@ -1,35 +1,40 @@
 # Gradle
-/.gradle
-/build
+.gradle/
+build/
 
-# Eclipse
-/.classpath
-/.project
-/.settings
-/bin
+# IDE
+.classpath
+.project
+.settings/
+bin/
+*.iml
+*.ipr
+*.iws
+.idea/
+out/
+.vscode/
 
-# IntelliJ IDEA
-/*.iml
-/*.ipr
-/*.iws
-/.idea
-/out
+# Scala (Metals / Bloop)
+.metals/
+.bloop/
+project/metals.sbt
+project/project/
 
-# Debugging
-/eclipse
-/run
+# Minecraft dev client (Loom)
+run/
+eclipse/
+remappedSrc/
 
-# Windows...
-**/Thumbs.db
-
-# OS X
-.DS_Store
-/run
-
-# VSCode
-/.vscode
-/saves
-/logs
-/config
+# Minecraft run artifacts (root-level legacy layouts)
+/saves/
+/logs/
+/config/
+/crash-reports/
+/screenshots/
 /options.txt
 /usernamecache.json
+/usercache.json
+
+# OS
+.DS_Store
+Thumbs.db

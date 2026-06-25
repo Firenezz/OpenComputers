@@ -1,0 +1,73 @@
+plugins {
+    id 'dev.architectury.loom' version "${architectury_loom_version}" apply false
+    id 'architectury-plugin' version "${architectury_plugin_version}"
+    id 'com.gradleup.shadow' version '8.3.6' apply false
+}
+
+architectury {
+    minecraft = project.minecraft_version
+}
+
+allprojects {
+    group = rootProject.maven_group
+    version = rootProject.mod_version
+}
+
+subprojects {
+    apply plugin: 'dev.architectury.loom'
+    apply plugin: 'architectury-plugin'
+    apply plugin: 'maven-publish'
+
+    base {
+        archivesName = "$rootProject.archives_name-$project.name"
+    }
+
+    repositories {
+        maven {
+            name = 'ParchmentMC'
+            url = 'https://maven.parchmentmc.org'
+        }
+        ivy {
+            name 'asie dependency mirror'
+            artifactPattern "https://asie.pl/javadeps/[module]-[revision](-[classifier]).[ext]"
+            content {
+                includeModule '', 'OC-LuaJ'
+                includeModule '', 'OC-JNLua'
+                includeModule '', 'OC-JNLua-Natives'
+            }
+            metadataSources {
+                artifact()
+            }
+        }
+        maven {
+            name = 'NeoForged'
+            url = 'https://maven.neoforged.net/releases'
+        }
+    }
+
+    loom {
+        silentMojangMappingsLicense()
+    }
+
+    dependencies {
+        minecraft "net.minecraft:minecraft:$rootProject.minecraft_version"
+        mappings loom.layered {
+            officialMojangMappings()
+            parchment("org.parchmentmc.data:parchment-${rootProject.parchment_minecraft_version}:${rootProject.parchment_mappings_version}@zip")
+        }
+
+        implementation name: 'OC-LuaJ', version: '20220907.1', ext: 'jar'
+        implementation name: 'OC-JNLua', version: '20230530.0', ext: 'jar'
+        implementation name: 'OC-JNLua-Natives', version: '20220928.1', ext: 'jar'
+    }
+
+    java {
+        withSourcesJar()
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        it.options.release = 21
+    }
+}

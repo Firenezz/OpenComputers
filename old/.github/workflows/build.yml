@@ -1,0 +1,20 @@
+name: Build
+
+on:
+  push:
+    branches: ["MC-1.21.1", "MC1.21.1-neoforge"]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+      - name: Build with Gradle
+        run: ./gradlew :neoforge:build --no-daemon

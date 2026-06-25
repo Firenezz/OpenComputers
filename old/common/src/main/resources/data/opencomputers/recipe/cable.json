@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RRR"
+  ],
+  "key": {
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "opencomputers:cable",
+    "count": 8
+  }
+}

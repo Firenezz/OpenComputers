@@ -1,0 +1,16 @@
+{
+  "itemGroup.opencomputers": "OpenComputers",
+  "block.opencomputers.case1": "Tier 1 Computer Case",
+  "block.opencomputers.screen1": "Tier 1 Screen",
+  "block.opencomputers.keyboard": "Keyboard",
+  "block.opencomputers.diskdrive": "Disk Drive",
+  "block.opencomputers.cable": "Cable",
+  "block.opencomputers.capacitor": "Capacitor",
+  "item.opencomputers.cpu1": "Tier 1 CPU",
+  "item.opencomputers.ram1": "Tier 1 RAM",
+  "item.opencomputers.hdd1": "Tier 1 Hard Disk Drive",
+  "item.opencomputers.eeprom": "EEPROM",
+  "item.opencomputers.floppy": "Floppy Disk",
+  "item.opencomputers.analyzer": "Analyzer",
+  "item.opencomputers.wrench": "Screwdriver"
+}
